@@ -1,0 +1,41 @@
+prazno_na_mape = "0"
+mapa1 = []
+
+hrac_vec = [2, 2]
+hrac = "X"
+
+while True:
+    mapa1 = []
+
+    for x in range(5):
+        radek = []
+        for y in range(5):
+            radek.append(prazno_na_mape)
+        mapa1.append(radek)
+
+    for radek in mapa1:
+        if radek == mapa1[hrac_vec[0]]:
+            radek[hrac_vec[1]] = hrac
+
+        if radek != mapa1[hrac_vec[0]]:
+            radek[hrac_vec[1]] = prazno_na_mape
+
+    for radek in mapa1:
+        print(" ".join(radek))
+
+
+    pohyb_input = input("use wasd to move: ")
+    if pohyb_input.lower()== "w" and hrac_vec[0] < 4:
+        hrac_vec[0] += 1
+    elif pohyb_input.lower() == "s" and hrac_vec[0] > 0:
+        hrac_vec[0] -= 1
+    elif pohyb_input.lower() == "d" and hrac_vec[1] < 4:
+        hrac_vec[1] += 1
+    elif pohyb_input.lower() == "a" and hrac_vec[1] > 0:
+        hrac_vec[1] -= 1
+    else:
+        print()
+        print("//invalid input//")
+        print()
+
+
